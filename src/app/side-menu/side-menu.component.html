@@ -1,0 +1,11 @@
+<aside>
+    <nav class="side-menu">
+        <ul>
+            @for (item of menuItems; track item.label) {
+                <li>
+                    <a [routerLink]="item.route">{{ item.label }}</a>
+                </li>
+            }
+        </ul>
+    </nav>
+</aside>

@@ -1,0 +1,18 @@
+<header>
+    <a routerLink="/" class="logo-link">
+        <img src="ragc-logo.png" alt="RAGC Logo" class="logo">
+    </a>
+    <div>
+        <h1>DLMS Toolbox</h1>
+        <p>An alternative tool to comunicate with your DLMS devices!</p>
+    </div>
+    <div class="user-actions">
+        <span>Hello, User!</span>
+        @if (userIsAuthenticated) {
+        <button (click)="onLogout()">Logout</button>
+        } @else {
+        <button (click)="onLogin()">Login</button>
+        <button (click)="onSignUp()">SignUp</button>
+        }
+    </div>
+</header>
