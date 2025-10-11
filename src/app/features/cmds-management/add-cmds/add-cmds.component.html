@@ -1,0 +1,55 @@
+<div class="add-cmds-container">
+  <div class="cmds-card">
+    <form class="cmds-form" (ngSubmit)="onSubmit()">
+      <label for="classId">Classe*</label>
+      <input
+        id="classId"
+        type="text"
+        [(ngModel)]="commandForm.classId"
+        name="classId"
+        required
+      />
+
+      <label for="obis">OBIS*</label>
+      <input
+        id="obis"
+        type="text"
+        [(ngModel)]="commandForm.obis"
+        name="obis"
+        required
+      />
+
+      <label for="attribute">Atributo*</label>
+      <input
+        id="attribute"
+        type="text"
+        [(ngModel)]="commandForm.attribute"
+        name="attribute"
+        required
+      />
+
+      <label for="dataType">Tipo de Dado*</label>
+      <select
+        id="dataType"
+        [(ngModel)]="commandForm.dataType"
+        name="dataType"
+        required
+      >
+        <option value="">Selecione...</option>
+        <option *ngFor="let type of dataTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+
+      <label for="description">Descrição</label>
+      <textarea
+        id="description"
+        rows="3"
+        [(ngModel)]="commandForm.description"
+        name="description"
+      ></textarea>
+
+      <button type="submit">Adicionar</button>
+    </form>
+  </div>
+</div>

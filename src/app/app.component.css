@@ -1,0 +1,38 @@
+.app-container {
+    display: grid;
+    grid-template-rows: 150px 1fr 50px;
+    grid-template-columns: 250px 1fr;
+    grid-template-areas:
+        "header header"
+        "side-menu main"
+        "footer footer";
+    height: 100vh;
+    background-color: #f5f7fa;
+}
+
+/* Responsividade: sidebar recolhe em telas pequenas */
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-rows: 125px 1fr 50px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+  }
+
+  app-sidebar {
+    display: none;
+  }
+
+  .sidebar-open app-sidebar {
+    display: block;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 250px;
+    height: calc(100vh - 70px);
+    background-color: #183b5c;
+    z-index: 10;
+  }
+}

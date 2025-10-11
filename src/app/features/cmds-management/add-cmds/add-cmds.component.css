@@ -1,0 +1,84 @@
+.add-cmds-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.cmds-card {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 2rem 2.5rem;
+  width: 100%;
+  max-width: 600px;
+  transition: box-shadow 0.3s ease;
+}
+
+.cmds-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.cmds-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Inputs modernos */
+.cmds-form input,
+.cmds-form textarea,
+.cmds-form select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cmds-form input:focus,
+.cmds-form textarea:focus,
+.cmds-form select:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 2px rgba(25, 118, 210, 0.2);
+}
+
+/* Labels */
+.cmds-form label {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Botão */
+.cmds-form button {
+  align-self: flex-end;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.cmds-form button:hover {
+  background-color: #1565c0;
+}
+
+.cmds-form button:active {
+  transform: scale(0.98);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .cmds-card {
+    padding: 1.5rem;
+  }
+
+  .cmds-form button {
+    width: 100%;
+  }
+}

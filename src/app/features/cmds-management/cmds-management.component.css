@@ -1,0 +1,46 @@
+.tab-header {
+  display: flex;
+  position: relative; /* importante para a linha animada */
+  gap: 1rem;
+  border-bottom: 2px solid #e0e0e0;
+  margin-bottom: 1rem;
+}
+
+.tab-item {
+  text-decoration: none;
+  color: #555;
+  padding: 0.5rem 1rem;
+  border-radius: 6px 6px 0 0;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.tab-item:hover {
+  color: #1976d2;
+}
+
+/* Linha animada embaixo da aba ativa */
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 3px;
+  width: 100%;
+  background-color: #1976d2;
+  border-radius: 2px 2px 0 0;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.tab-body {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: #fafafa;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.2s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

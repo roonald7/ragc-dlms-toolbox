@@ -1,10 +1,14 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { HeaderComponent } from "./header/header.component";
+import { SideMenuComponent } from "./side-menu/side-menu.component";
+import { FooterComponent } from "./footer/footer.component";
+import { ScreenContentComponent } from "./screen-content/screen-content.component";
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [HeaderComponent, SideMenuComponent, FooterComponent, ScreenContentComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
