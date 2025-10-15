@@ -1,12 +1,52 @@
-<section class="commands-management-container">
-  <nav class="tab-header">
-    <a routerLink="list" routerLinkActive="active" class="tab-item">List</a>
-    <a routerLink="add" routerLinkActive="active" class="tab-item">Add</a>
-    <a routerLink="edit" routerLinkActive="active" class="tab-item">Edit</a>
-    <a routerLink="remove" routerLinkActive="active" class="tab-item">Remove</a>
-  </nav>
+<section class="cmds-management">
+  <div class="title">
+    <h2>Command management</h2>
 
-  <div class="tab-body">
-    <router-outlet></router-outlet>
+  </div>
+  <div class="content">
+    <table class="cmd-table">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Classe</th>
+          <th>OBIS</th>
+          <th>Atributo</th>
+          <th>Tipo</th>
+          <th>Descrição</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cmd of commands; track cmd) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ cmd.classId }}</td>
+            <td>{{ cmd.obis }}</td>
+            <td>{{ cmd.attribute }}</td>
+            <td>{{ cmd.dataType }}</td>
+            <td>{{ cmd.description }}</td>
+            <td>
+              <button matIconButton [matMenuTriggerFor]="menu">
+                <mat-icon>more_vert</mat-icon>
+              </button>
+              <mat-menu #menu="matMenu">
+                <button (click)="onAdd()" mat-menu-item>
+                  <mat-icon>add</mat-icon>
+                  <span>Add</span>
+                </button>
+                <button (click)="onEdit(cmd)" mat-menu-item>
+                  <mat-icon>edit</mat-icon>
+                  <span>Edit</span>
+                </button>
+                <button (click)="onRemove(cmd)" mat-menu-item>
+                  <mat-icon>remove</mat-icon>
+                  <span>Remove</span>
+                </button>
+              </mat-menu>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
   </div>
 </section>
